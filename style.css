@@ -1,0 +1,578 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+html,
+body {
+    overflow-x: hidden;
+    width: 100%;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: #212121;
+    font-family: "Poppins", sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+p {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+a,
+.btn {
+    transition: all 300ms ease;
+}
+
+nav,
+.nav-links {
+    display: flex;
+}
+
+nav {
+    justify-content: space-around;
+    align-items: center;
+    height: 17vh;
+}
+
+.nav-links {
+    gap: 2rem;
+    list-style: none;
+    font-size: 1.5rem;
+}
+
+a {
+    color: rgba(255, 255, 255, 0.6);
+    text-decoration: none;
+    text-decoration-color: bisque;
+}
+
+a:hover {
+    color: #37FF88;
+    text-decoration: underline;
+    text-underline-offset: 1rem;
+    text-decoration-color: rgba(255, 255, 255, 0.6);
+}
+
+.logo {
+    font-size: 2rem;
+    cursor: pointer;
+}
+
+.button {
+    margin: 0;
+    padding: 0;
+    height: auto;
+    background: transparent;
+    border: none;
+    position: relative;
+    letter-spacing: 3px;
+    font-size: 2em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.6);
+    transition: all 0.3s ease;
+    font-family: "Poppins", sans-serif;
+}
+
+.hover-text {
+    position: absolute;
+    top: 0;
+    left: 0;
+    color: #37FF88;
+    width: 0;
+    overflow: hidden;
+    border-right: 6px solid #37FF88;
+    -webkit-text-stroke: 1px #37FF88;
+    transition: width 0.6s cubic-bezier(0.77, 0, 0.175, 1);
+    white-space: nowrap;
+    /* ✅ keeps text in one line */
+    text-align: left;
+    /* ✅ prevents centering */
+}
+
+.actual-text {
+    transition: opacity 0.3s ease;
+}
+
+.button:hover .hover-text {
+    width: 100%;
+    filter: drop-shadow(0 0 20px #37FF88);
+}
+
+#hamburger-nav {
+    display: none;
+}
+
+.hamburger-menu {
+    position: relative;
+    display: inline-block;
+}
+
+.hamburger-icon {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 24px;
+    width: 30px;
+    cursor: pointer;
+}
+
+.hamburger-icon span {
+    width: 100%;
+    height: 2px;
+    background-color: rgba(255, 255, 255, 0.6);
+    transition: all 0.3 ease-in-out;
+}
+
+.menu-links {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background-color: #212121;
+    width: fit-content;
+    max-height: 0;
+    overflow: hidden;
+    transition: all 0.3 ease-in-out;
+}
+
+.menu-links a {
+    display: block;
+    padding: 10px;
+    text-align: center;
+    font-size: 1.5rem;
+    color: rgba(255, 255, 255, 0.6);
+    text-decoration: none;
+    transition: all 0.3 ease-in-out;
+}
+
+.menu-links li {
+    list-style: none;
+}
+
+.menu-links.open {
+    max-height: 300px;
+}
+
+.hamburger-icon.open span:first-child {
+    transform: rotate(45deg) translate(10px, 5px);
+}
+
+.hamburger-icon.open span:nth-child(2) {
+    opacity: 0;
+}
+
+.hamburger-icon.open span:last-child {
+    transform: rotate(-45deg) translate(10px, -5px);
+}
+
+.hamburger-icon span:first-child {
+    transform: none;
+}
+
+.hamburger-icon span:nth-child(2) {
+    opacity: 1;
+}
+
+.hamburger-icon span:last-child {
+    transform: none;
+}
+
+section {
+    padding-top: 6rem;
+    padding-bottom: 6rem;
+    margin: 0 auto;
+    padding-left: 2rem;
+    padding-right: 2rem;
+    max-width: 1200px;
+    box-sizing: border-box;
+    min-height: fit-content;
+}
+
+/* .section-container {
+    display: flex;
+} */
+
+#profile {
+    display: flex;
+    justify-content: center;
+    gap: 5rem;
+    height: 80vh;
+}
+
+.section_pic-container {
+    display: flex;
+    height: 400px;
+    width: 400px;
+    margin: auto 0;
+}
+
+.section_text {
+    align-self: center;
+    text-align: center;
+}
+
+.section_text p {
+    font-weight: 600;
+}
+
+.section_text_p1 {
+    text-align: center;
+}
+
+.section_text_p2 {
+    font-size: 1.75rem;
+    margin-bottom: 1rem;
+}
+
+.title {
+    font-size: 3rem;
+    text-align: center;
+    color: #37FF88;
+}
+
+.trj {
+    font-size: 3rem;
+    text-align: center;
+    color: #37FF88;
+    white-space: nowrap;
+    overflow: hidden;
+    border-right: 3px solid #37FF88;
+    width: 0;
+    animation: typing 2.5s steps(18) forwards,
+        blink 0.7s step-end 4,
+        fadeCursor 0.5s 3.3s forwards;
+}
+
+/* Typing effect: increases the width gradually */
+@keyframes typing {
+    from {
+        width: 0;
+    }
+
+    to {
+        width: 17ch;
+    }
+
+    /* Number of characters in "Rakshat Jayakumar" (17) */
+}
+
+/* Blinking cursor */
+@keyframes blink {
+    50% {
+        border-color: transparent;
+    }
+}
+
+@keyframes fadeCursor {
+    to {
+        border-color: transparent;
+    }
+}
+
+#socials-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 1rem;
+    gap: 1rem;
+}
+
+#socials-container .icon {
+    width: 3.2rem;
+    height: 3.2rem;
+    object-fit: contain;
+    border-radius: 50%;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(0, 0, 0, 0.06));
+    padding: .4rem;
+    display: inline-block;
+    box-shadow: 0 6px 28px rgba(0, 0, 0, 0.6), 0 0 10px rgba(200, 176, 123, 0.03);
+    transition: transform .18s ease, filter .18s ease, box-shadow .18s ease;
+    cursor: pointer;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.icon {
+    height: 2rem;
+}
+
+#socials-container .icon:hover {
+    transform: scale(1.12);
+    filter: drop-shadow(0 8px 24px rgba(55, 255, 136, 0.18));
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6), 0 0 28px rgba(55, 255, 136, 0.06);
+}
+
+.btn-container {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.btn {
+    font-family: inherit;
+    font-weight: 600;
+    transition: all 300ms ease;
+    padding: 1rem;
+    width: 9rem;
+    border-radius: 2rem;
+
+}
+
+.btn-color-1,
+.btn-color-2 {
+    color: rgba(255, 255, 255, 0.6);
+    border: 0.3rem solid rgba(255, 255, 255, 0.6);
+    background: none;
+}
+
+/* Hover: Contact button (btn-color-1) */
+.btn-color-1:hover {
+    background: #37FF88;
+    border-color: #37FF88;
+    color: #212121;
+    box-shadow: 0 0 20px #37FF88, 0 0 40px #37FF88;
+}
+
+/* Hover: CV button (btn-color-2) */
+.btn-color-2:hover {
+    border-color: #37FF88;
+    color: #37FF88;
+    box-shadow: 0 0 20px #37FF88, 0 0 40px #37FF88;
+}
+
+/* Make hover feel snappier */
+.btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 15px #37FF88;
+}
+
+#about {
+    position: relative;
+}
+
+.about-containers {
+    gap: 2rem;
+    margin-bottom: 2rem;
+    margin-top: 2rem;
+}
+
+.about-details-container {
+    justify-content: center;
+    flex-direction: column;
+}
+
+.about-containers,
+.about-details-container {
+    display: flex;
+}
+
+.about-pic {
+    border-radius: 2rem;
+}
+
+.profile {
+    border-radius: 50%;
+}
+
+.arrow {
+    position: absolute;
+    right: 2rem;
+    bottom: 2.5rem;
+    height: 5rem;
+    width: 5rem;
+}
+
+.details-container {
+    min-height: 250px;
+    background: #2e2e2e;
+    padding: 2rem;
+    border-radius: 20px;
+    width: 350px;
+    /* consistent width for all three */
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+    /* transition: all 0.3s ease; */
+}
+
+.details-container:hover {
+    background: rgba(255, 255, 255, 0.12);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+}
+
+.details-container h3,
+.details-container h4,
+.details-container p {
+    color: #f0f0f0;
+}
+
+.details-container strong {
+    color: #6effa9;
+    /* subtle neon accent that matches your About Me title */
+}
+
+.section-container {
+    display: flex;
+    gap: 4rem;
+}
+
+.section_pic-container {
+    height: 400px;
+    width: 400px;
+    margin: auto 0;
+}
+
+#skills {
+    position: relative;
+}
+
+.experience-sub-title {
+    color: #eaeaea;
+    font-weight: 600;
+    font-size: 1.75rem;
+    margin-bottom: 2rem;
+}
+
+.experience-details-container {
+    display: flex;
+    justify-content: center;
+    flex-direction: row;
+    gap: 3rem;
+    align-items: flex-start;
+}
+
+.article-container {
+    display: flex;
+    text-align: initial;
+    flex-wrap: wrap;
+    font-display: row;
+    gap: 2.5rem;
+    justify-content: space-around;
+}
+
+article {
+    display: flex;
+    width: 10rem;
+    gap: 0.5rem;
+    justify-content: space-around;
+}
+
+article .icon {
+    cursor: default;
+}
+
+article h3 {
+    font-size: 1.2rem;
+}
+
+article p {
+    font-size: 0.9rem;
+}
+
+#projects {
+    position: relative;
+}
+
+.project-img {
+    border-radius: 2rem;
+    width: 90%;
+    height: auto;
+    margin: 1rem auto;
+    display: block;
+}
+
+.project-card {
+    padding: 1.5rem;
+    text-align: center;
+}
+
+.project-title {
+    margin: 1rem;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.project-btn {
+    color: rgba(255, 255, 255, 0.6);
+    border-color: 0.3rem solid rgba(255, 255, 255, 0.6);
+}
+
+#contact {
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    height: 70vh;
+}
+
+.contact-info-upper-container {
+    display: flex;
+    justify-content: center;
+    border-radius: 2rem;
+    border: rgba(0, 0, 0, 0.6);
+    background: #4b4343;
+    margin: 2rem auto;
+    padding: 0.5rem;
+    width: 50%;
+}
+
+.contact-info-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin: 1rem;
+    font-size: larger;
+}
+
+.contact-icon {
+    cursor: default;
+    height: 2rem;
+}
+
+footer {
+    height: 26vh;
+    margin: 0 1rem;
+}
+
+footer p {
+    text-align: center;
+}
+
+.footer-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+    justify-content: center;
+    padding: 1rem 0;
+}
+
+.footer-links a {
+    color: rgba(255, 255, 255, 0.6);
+    text-decoration: none;
+    font-size: 1.2rem;
+}
+
+.footer-links a:hover {
+    color: #37FF88;
+}
+
+.slider-dots {
+    display: flex;
+    justify-content: center;
+    margin-top: 1rem;
+    gap: .7rem;
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+    background: #555;
+    border-radius: 50%;
+}
+
+.dot.active {
+    background: #37FF88;
+}
